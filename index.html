@@ -252,7 +252,7 @@ function start(tv){
       oc.minDistance=oc.maxDistance=D;r.domElement.style.touchAction='pan-y';
       var idle;oc.addEventListener('start',function(){oc.autoRotate=false;clearTimeout(idle)});
       oc.addEventListener('end',function(){idle=setTimeout(function(){oc.autoRotate=!matchMedia('(prefers-reduced-motion: reduce)').matches},5000)});
-      tv.appendChild(r.domElement);note.remove();turn.classList.add('has3d','m3d');
+      tv.appendChild(r.domElement);note.remove();tv.__3d={T:T,sc:sc,r:r,cam:cam,m:m,key:key,rim:rim,oc:oc};turn.classList.add('has3d','m3d');
       var ro=new ResizeObserver(function(){fit();oc.minDistance=oc.maxDistance=D});ro.observe(tv);
       turn.querySelectorAll('.tmode button').forEach(function(bn){bn.addEventListener('click',function(){var on=bn.dataset.m==='3d';turn.classList.toggle('m3d',on);turn.querySelectorAll('.tmode button').forEach(function(x){x.classList.toggle('on',x===bn)})})});
       (function loop(){if(!tv.isConnected){ro.disconnect();oc.dispose();pm.dispose();r.dispose();r.forceContextLoss();return}
