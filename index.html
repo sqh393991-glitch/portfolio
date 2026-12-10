@@ -683,9 +683,11 @@ strip.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')retu
 strip.addEventListener('pointermove',function(e){if(dragX!==null)strip.scrollLeft=dragS-(e.clientX-dragX)*1.4});
 ['pointerup','pointercancel'].forEach(function(n){strip.addEventListener(n,function(){dragX=null;strip.classList.remove('drag')})});
 $('#vp').addEventListener('click',function(){go(idx()-1)});$('#vn').addEventListener('click',function(){go(idx()+1)});
-function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
-$('#vx').addEventListener('click',function(){hide();setHash('work')});
-addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(demo.classList.contains('on')){closeDemo();return}if(openKey){hide();setHash('work')}});
+function setHash(h){try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}}
+try{history.scrollRestoration='manual'}catch(e){}
+if(!sets[location.hash.slice(1)]){setHash('');scrollTo(0,0)}
+$('#vx').addEventListener('click',function(){hide();setHash('')});
+addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(demo.classList.contains('on')){closeDemo();return}if(openKey){hide();setHash('')}});
 $$('[data-open]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.open,parseInt(b.dataset.at||'0',10));setHash(b.dataset.open)})});
 function route(){var h=location.hash.slice(1);if(sets[h]){if(openKey!==h)show(h)}else if(openKey)hide()}
 addEventListener('hashchange',route);if(sets[location.hash.slice(1)])setTimeout(route,calm?0:1100);
