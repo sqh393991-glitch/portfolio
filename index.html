@@ -226,10 +226,10 @@ function start(tv){
   libs().then(function(L){
     var T=L[0],GL=L[1].GLTFLoader,OC=L[2].OrbitControls,RE=L[3].RoomEnvironment;
     var r=new T.WebGLRenderer({antialias:true,alpha:true});
-    r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+    r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.82;
     var sc=new T.Scene(),pm=new T.PMREMGenerator(r);sc.environment=pm.fromScene(new RE(),.04).texture;
     var cam=new T.PerspectiveCamera(28,1,.05,60);
-    var key=new T.DirectionalLight(0xffffff,1.6);key.position.set(2.5,4,3);sc.add(key);
+    var key=new T.DirectionalLight(0xffffff,1.1);key.position.set(2.5,4,3);sc.add(key);sc.add(new T.HemisphereLight(0xffffff,0x666666,.5));
     var rim=new T.DirectionalLight(new T.Color(tv.dataset.rim||'#ffffff'),1.2);rim.position.set(-3,1.5,-3);sc.add(rim);
     tv.appendChild(note);note.textContent='Loading 3D model';
     new GL().load(tv.dataset.glb,function(g){
@@ -241,12 +241,12 @@ function start(tv){
           var lit=k.emissive&&(k.emissive.r+k.emissive.g+k.emissive.b)>.3;
           if(lit){}
           else if(/clear|polycarbonate|borosilicate|\u5149\u5b66\u7f69|\u5185\u7247/i.test(k.name)){k.transparent=true;k.opacity=.28;k.depthWrite=false;k.roughness=Math.min(k.roughness,.15)}
-          else{k.transparent=true;k.opacity=.9;k.side=T.DoubleSide;k.emissive=k.color.clone().multiplyScalar(.1)}}
-        k.envMapIntensity=1.1})});
-      if(tv.dataset.glow){var pl=new T.PointLight(new T.Color(tv.dataset.glow),3,0,2);pl.position.set(0,.12,0);sc.add(pl)}
+          else{k.transparent=true;k.opacity=.78;k.side=T.DoubleSide;k.roughness=Math.max(k.roughness,.45);k.clearcoat=0;k.envMapIntensity=.6;if(/jade/i.test(k.name))k.color.set('#cfe6dc');else if(/pistachio|pale|cut edge|bead/i.test(k.name))k.color.set('#e4ecd2')}}
+        else k.envMapIntensity=1})});
+      if(tv.dataset.glow){var pl=new T.PointLight(new T.Color(tv.dataset.glow),10,0,2);pl.position.set(0,.05,0);sc.add(pl)}
       var el=+(tv.dataset.elev||18)*Math.PI/180,D=1;
       function fit(){var w=tv.clientWidth,h=tv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;
-        var v=cam.fov*Math.PI/360,hh=Math.atan(Math.tan(v)*cam.aspect);D=1.04/Math.sin(Math.min(v,hh));cam.updateProjectionMatrix()}
+        var v=cam.fov*Math.PI/360,hh=Math.atan(Math.tan(v)*cam.aspect);D=.8/Math.sin(Math.min(v,hh));cam.updateProjectionMatrix()}
       fit();cam.position.set(D*Math.cos(el)*Math.sin(.6),D*Math.sin(el),D*Math.cos(el)*Math.cos(.6));
       var oc=new OC(cam,r.domElement);oc.enableZoom=false;oc.enablePan=false;oc.enableDamping=true;oc.dampingFactor=.08;oc.autoRotate=!matchMedia('(prefers-reduced-motion: reduce)').matches;oc.autoRotateSpeed=1.4;
       oc.minDistance=oc.maxDistance=D;r.domElement.style.touchAction='pan-y';
