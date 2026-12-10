@@ -1,0 +1,52 @@
+<div class="cs" style="--g:#cfd65a">
+  <section class="cs-cover"><img src="img/p22.jpg" alt="Biobloom project cover from the portfolio"></section>
+  <section>
+    <div class="cs-3"><div class="rvl"><b>The problem</b><p>People who live alone often miss the moment when their room, or their own body, needs a change. In my survey most people lived alone, and most of them already cared for a plant or an animal.</p></div><div class="rvl"><b>What I made</b><p>A double-layered flower with a handheld seed. The petals open and close with the room, and the light reflects signals picked up while you hold the seed.</p></div><div class="rvl"><b>The living part</b><p>After comparing oyster, shiitake and lion’s mane mushrooms, I ran my own tests on live <i>Physarum polycephalum</i> with salt, pressure, temperature and humidity. It could act as a living sensor.</p></div></div>
+    <dl class="cs-meta rvl"><div><dt>Role</dt><dd>Research, experiments, form, modelling</dd></div><div><dt>Tools</dt><dd>Rhino, Blender, 3D printing</dd></div><div><dt>Type</dt><dd>Individual project</dd></div></dl>
+  </section>
+  <section>
+    <h3>What I found</h3>
+    <div class="nums rvl"><div><b>103</b><span>people answered the survey</span></div><div><b>60.2%</b><span>lived alone</span></div><div><b>68.9%</b><span>cared for animals or plants</span></div><div><b>4</b><span>stimuli tested on live slime mould</span></div></div>
+  </section>
+  <section>
+    <h3>It opens, it glows</h3>
+    <div class="bloom" id="bloom">
+    <div class="bstage">
+      <img class="on" src="img/bio-closed.jpg" alt="Biobloom with petals closed on a coffee table" loading="lazy">
+      <img src="img/bio-half.jpg" alt="Biobloom with petals half open" loading="lazy">
+      <img src="img/bio-open.jpg" alt="Biobloom with petals fully open" loading="lazy">
+      <img src="img/bio-amber.jpg" alt="Biobloom open with amber light" loading="lazy">
+      <img src="img/bio-blue.jpg" alt="Biobloom open with blue light" loading="lazy">
+      <img src="img/bio-pink.jpg" alt="Biobloom open with pink light" loading="lazy">
+      <div class="bcap" id="bcap">Petals closed</div>
+    </div>
+    <div class="bctl">
+      <div class="g"><span class="k">Petals</span><button data-b="0" aria-pressed="true">Closed</button><button data-b="1" aria-pressed="false">Half open</button><button data-b="2" aria-pressed="false">Fully open</button></div>
+      <div class="g"><span class="k">Light</span><button data-b="3" aria-pressed="false" style="--c:#f0a24a"><i></i>Amber</button><button data-b="4" aria-pressed="false" style="--c:#8fb6e8"><i></i>Blue</button><button data-b="5" aria-pressed="false" style="--c:#e9a3b4"><i></i>Pink</button></div>
+      <p>Scroll and the flower opens. Or pick a state.</p>
+    </div>
+  </div>
+  </section>
+  <section>
+    <h3>Take it apart</h3>
+    <div class="xpw">
+      <div class="rvl"><p>Click the flower. Twelve parts lift apart: the clear cover and light ring, the culture dish with the living slime mould, two layers of six petals, the pivots that move them, and the base with its sensors.</p><button class="xbtn" data-x="#xp"><span class="a">Explode</span><span class="b">Assemble</span></button><span class="note">Move the pointer to tilt it. The sensor boards and the motor are shown as a layout, not a tested circuit.</span></div>
+      <div class="xp" id="xp" data-tilt role="button" tabindex="0" aria-label="Explode or assemble the flower"><div class="xpc" style="aspect-ratio:920/1640"><div class="pt el" style="left:54.46%;top:85.91%;width:10.11%;--dy:-295.7%;--z:0px;--d:0ms"><img src="img/bio/parts/11.webp" alt="Micro metal gear actuation" loading="lazy"><span class="lb l">Micro metal gear actuation</span></div><div class="pt el" style="left:48.80%;top:42.20%;width:8.59%;--dy:453.0%;--z:14px;--d:40ms"><img src="img/bio/parts/10.webp" alt="ADS1115 signal conversion" loading="lazy"><span class="lb l">ADS1115 signal conversion</span></div><div class="pt el" style="left:38.48%;top:38.90%;width:8.80%;--dy:484.7%;--z:28px;--d:80ms"><img src="img/bio/parts/09.webp" alt="SHT40 temperature and humidity" loading="lazy"><span class="lb l">SHT40 temperature and humidity</span></div><div class="pt" style="left:35.00%;top:88.35%;width:30.00%;--dy:-304.5%;--z:42px;--d:120ms"><img src="img/bio/parts/08.webp" alt="Base enclosure" loading="lazy"><span class="lb r">Base enclosure</span></div><div class="pt" style="left:33.80%;top:75.61%;width:32.39%;--dy:-179.9%;--z:56px;--d:160ms"><img src="img/bio/parts/07.webp" alt="Root seats and pivot axes" loading="lazy"><span class="lb r">Root seats and pivot axes</span></div><div class="pt" style="left:2.83%;top:55.43%;width:94.35%;--dy:-37.8%;--z:70px;--d:200ms"><img src="img/bio/parts/06.webp" alt="Outer six-petal layer" loading="lazy"><span class="lb r">Outer six-petal layer</span></div><div class="pt" style="left:18.70%;top:40.67%;width:62.61%;--dy:13.0%;--z:84px;--d:240ms"><img src="img/bio/parts/05.webp" alt="Inner six-petal layer" loading="lazy"><span class="lb r">Inner six-petal layer</span></div><div class="pt" style="left:38.48%;top:24.57%;width:23.04%;--dy:220.1%;--z:98px;--d:280ms"><img src="img/bio/parts/04.webp" alt="Lower centre housing" loading="lazy"><span class="lb r">Lower centre housing</span></div><div class="pt" style="left:40.33%;top:19.70%;width:19.35%;--dy:432.9%;--z:112px;--d:320ms"><img src="img/bio/parts/03.webp" alt="Culture dish and medium" loading="lazy"><span class="lb l">Culture dish and medium</span></div><div class="pt" style="left:38.80%;top:14.76%;width:22.39%;--dy:444.3%;--z:126px;--d:360ms"><img src="img/bio/parts/02.webp" alt="Sealing ring and collar" loading="lazy"><span class="lb r">Sealing ring and collar</span></div><div class="pt" style="left:38.15%;top:9.57%;width:23.70%;--dy:460.3%;--z:140px;--d:400ms"><img src="img/bio/parts/01.webp" alt="Independent light ring" loading="lazy"><span class="lb l">Independent light ring</span></div><div class="pt" style="left:38.48%;top:1.65%;width:23.04%;--dy:415.0%;--z:154px;--d:440ms"><img src="img/bio/parts/00.webp" alt="Removable clear cover" loading="lazy"><span class="lb r">Removable clear cover</span></div></div></div>
+    </div>
+  </section>
+  <section>
+    <h3>Turn it around</h3>
+    <div class="turn">
+      <div class="rvl">
+        <p>Six outer petals and six inner petals fold around a clear dome. The dome holds the living culture, and a ring of light sits just under it.</p>
+        <div class="tctl"><output id="tout">Side</output><input id="trange" type="range" min="0" max="3" step="1" value="1" aria-label="Viewing angle"><span class="k">Drag the flower or the slider</span></div>
+      </div>
+      <div class="tv" id="tv" style="aspect-ratio:4/3">
+        <img src="img/bio/a1.webp" alt="Biobloom from the side" data-n="Side">
+        <img class="on" src="img/bio/a2.webp" alt="Biobloom from a low angle" data-n="Low angle">
+        <img src="img/bio/a3.webp" alt="Biobloom from behind" data-n="Rear">
+        <img src="img/bio/a4.webp" alt="Biobloom from above" data-n="Top">
+      </div>
+    </div>
+  </section>
+</div>

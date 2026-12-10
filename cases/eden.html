@@ -1,0 +1,26 @@
+<div class="cs" style="--g:#d6b25e">
+  <section class="cs-cover"><img src="img/p04.jpg" alt="Eden project cover from the portfolio"></section>
+  <section>
+    <div class="cs-3"><div class="rvl"><b>The question</b><p>In a vertical city, who gets sunlight and sky? I spent six months looking at dense housing across Urbana-Champaign, Chicago, New York and Los Angeles, and used the sewer as a metaphor for the people at the bottom.</p></div><div class="rvl"><b>What I made</b><p>A 2.5D two-player platformer. You play The Core, a collective consciousness grown from toxic waste, tentacles and fungi, and climb through three levels toward the towers above.</p></div><div class="rvl"><b>How it plays</b><p>The game is played with the keyboard and with hand gestures read by the camera. I wrote it in JavaScript with ml5.js.</p></div></div>
+    <dl class="cs-meta rvl"><div><dt>Role</dt><dd>Concept, art, code, playtests</dd></div><div><dt>Tools</dt><dd>JavaScript, ml5.js</dd></div><div><dt>Type</dt><dd>Individual project</dd></div></dl>
+  </section>
+  <section>
+    <div class="play">
+      <a class="demo2 rvl" href="https://sqh393991-glitch.github.io/Anqi.github.io/CS-daily-VSCode/" aria-label="Play Eden in your browser"><span class="scr"><span class="bar"><i></i><i></i><i></i></span><img src="img/t-eden.jpg" alt="Eden game screen" loading="lazy"></span><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a>
+      <div class="rvl"><span class="k">Live demo</span><h4>Play Eden in your browser</h4><p>Click the screen to start. The game asks for camera access so it can read hand gestures.</p><span class="note">Opens in a new tab. Best on a laptop with a webcam.</span></div>
+    </div>
+  </section>
+  <section style="padding-bottom:0"><h3>Climb the level</h3><p class="rvl">Keep scrolling. The map rises from the sewer floor to the kitchen sink, and each level has its own enemy.</p></section>
+  <div class="climb" id="climb" aria-label="The world of Eden, from the sewer floor to the kitchen sink">
+    <div class="stick">
+      <div class="tower"><img id="tower" width="1120" height="4320" style="height:auto" src="img/eden-long.webp" alt="Eden level map: a tall isometric sewer city that rises from tangled pipes at the bottom to a kitchen sink at the top"></div>
+      <div class="lvs">
+        <div class="lv" data-a="0.02" data-b="0.36"><img src="img/c-archaea.webp" alt="Methanogenic archaea, an olive creature with branching arms" loading="lazy"><b>Level 01</b><strong>The Detonating Cavity</strong><span>Methanogenic archaea. They attack with explosions.</span></div>
+        <div class="lv" data-a="0.30" data-b="0.66"><img src="img/c-pseudo.webp" alt="Pseudomonas aeruginosa, a teal four-lobed cell with spines" loading="lazy"><b>Level 02</b><strong>The Hyper-Multiplying Wall</strong><span>Pseudomonas aeruginosa. It replicates every five seconds.</span></div>
+        <div class="lv" data-a="0.60" data-b="0.94"><img src="img/c-worm.webp" alt="Horsehair worm, a long red segmented worm" loading="lazy"><b>Level 03</b><strong>The Chordodes Labyrinth</strong><span>Horsehair worm. It wins by parasitism.</span></div>
+      </div>
+      <div class="core"><img src="img/c-core.webp" alt="The Core, a grey sphere with pale tentacles" loading="lazy"><b class="wide" style="font-size:10px;color:var(--orange)">You are The Core</b><span style="font-size:13px;color:var(--dim)">Keep scrolling to climb from the sewer floor to the sink.</span></div>
+      <div class="depth" aria-hidden="true"><em id="dlabel">Sewer floor</em><i id="dbar"></i><span>Surface</span></div>
+    </div>
+  </div>
+</div>
