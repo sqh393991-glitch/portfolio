@@ -693,5 +693,41 @@ function route(){var h=location.hash.slice(1);if(sets[h]){if(openKey!==h)show(h)
 addEventListener('hashchange',route);if(sets[location.hash.slice(1)])setTimeout(route,calm?0:1100);
 })();
 </script>
+<style id="mobile">
+@media (max-width:700px){
+  header.top{position:absolute;mix-blend-mode:normal;padding:14px 16px;align-items:center}
+  .badge{width:64px;height:64px}.badge img{width:24px}
+  .hero{min-height:100svh;padding-block:120px 120px}
+  .biglogo{width:70vw;right:auto;left:15vw;top:13%;opacity:.2}
+  .glow{width:90vw;height:90vw;right:-20vw}
+  .meta span{letter-spacing:.6em}
+  .hero .hint{flex-direction:column-reverse;gap:14px;bottom:24px}
+  #about .stage{width:100%;max-width:none;aspect-ratio:auto;padding-top:424px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  #about .stage .por{left:50%;margin-left:-132px;width:264px;top:0;bottom:auto}
+  #about .stage .blk{left:calc(50% - 90px);right:calc(50% - 142px);top:44px;bottom:auto;height:360px}
+  #about .stage .chip{position:static!important;animation:none!important;transform:none!important;font-size:9px;padding:9px 12px;touch-action:auto;cursor:default}
+  .who{justify-items:center;text-align:center;margin-top:10px}
+  .who h2{margin-left:0;letter-spacing:.1em;padding-left:.1em}
+  .who .role{justify-self:center;padding-right:0}
+  .me2>*{min-width:0;max-width:100%}
+  .say{font-size:25px;max-width:100%}
+  .cols{grid-template-columns:1fr;gap:18px}
+  .cs section{padding:56px 20px}
+  .cs .cs-cover{padding:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .cs .cs-cover::-webkit-scrollbar{display:none}
+  .cs .cs-cover img{width:auto;max-width:none;height:56svh;display:block}
+  .cs .cs-cover + section::before{content:"\2190  Swipe the cover sideways  \2192";display:block;font-family:var(--wide);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin:-30px 0 40px}
+  #viewer .strip,#viewer.one .strip{height:58svh;justify-content:flex-start}
+  #viewer .strip img{height:100%}
+  .xp{height:62svh}
+  .js .tower{width:84vw;margin-left:-42vw}
+  .js .lv{left:12px;right:12px;top:auto;bottom:14px;max-width:none;display:grid;grid-template-columns:64px 1fr;column-gap:12px;row-gap:2px;align-items:center;background:rgba(5,5,5,.92);border:1px solid var(--line);padding:12px;transform:none!important}
+  .js .lv img{grid-row:1/4;width:64px}
+  .js .lv strong{font-size:16px}.js .lv span{font-size:13px}
+  .js .depth{top:84px;left:14px}.depth i{height:14vh}
+  .frow{grid-template-columns:1fr 1fr;gap:28px 20px}
+}
+@media (hover:none){#vx:focus-visible{outline:none}}
+</style>
 </body>
 </html>
