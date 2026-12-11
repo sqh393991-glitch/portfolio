@@ -678,17 +678,10 @@ function idx(){var c=strip.scrollLeft+strip.clientWidth/2,k=0;[].forEach.call(st
 function upd(){var max=strip.scrollWidth-strip.clientWidth;vbar.style.setProperty('--p',max>0?strip.scrollLeft/max:0);vpg.textContent=pad(idx()+1)+' / '+pad(strip.children.length)}
 function go(k){var t=strip.children[Math.max(0,Math.min(strip.children.length-1,k))];if(t)strip.scrollTo({left:t.offsetLeft-strip.offsetLeft-20,behavior:calm?'auto':'smooth'})}
 strip.addEventListener('scroll',upd,{passive:true});
-(function(){if(!matchMedia('(hover:hover)').matches)return;var L=d.createElement('div');L.id='lens';L.setAttribute('aria-hidden','true');d.body.appendChild(L);var Z=2.3,R=150,mx=-1,my=-1,cur=null;
-  function off(){L.classList.remove('on');cur=null}
-  function draw(){if(mx<0||!viewer.classList.contains('on')||innerWidth<=700){off();return}var im=null,top=$('.vh',viewer).getBoundingClientRect().bottom;if(my>top)$$('.pgw img,.cs-cover img',viewer).some(function(x){var q=x.getBoundingClientRect();if(mx>=q.left&&mx<=q.right&&my>=q.top&&my<=q.bottom){im=x;return true}});if(!im||!im.complete||!im.naturalWidth){off();return}
-    var r=im.getBoundingClientRect();if(cur!==im){cur=im;L.style.backgroundImage='url("'+(im.currentSrc||im.src)+'")'}
-    L.style.backgroundSize=(r.width*Z)+'px '+(r.height*Z)+'px';L.style.backgroundPosition=(R-(mx-r.left)*Z)+'px '+(R-(my-r.top)*Z)+'px';L.style.transform='translate3d('+mx+'px,'+my+'px,0)';L.classList.add('on')}
-  viewer.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;draw()});viewer.addEventListener('mouseleave',function(){mx=-1;off()});viewer.addEventListener('scroll',draw,{passive:true})})();
-viewer.addEventListener('click',function(e){if(innerWidth>700)return;var t=e.target.closest('.pgw,.cs-cover');if(!t)return;var z=t.classList.toggle('z');if(z){var im=t.querySelector('img');t.scrollLeft=0}});
+
+viewer.addEventListener('click',function(e){var t=e.target.closest('.pgw');if(!t||viewer.classList.contains('one')&&innerWidth>700)return;var z=!t.classList.contains('z');$$('.pgw.z',strip).forEach(function(x){x.classList.remove('z')});if(z){t.classList.add('z');t.scrollLeft=0;if(innerWidth>700)setTimeout(function(){t.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})},320)}});
 var dragX=null,dragS=0;
-strip.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;dragX=e.clientX;dragS=strip.scrollLeft;strip.classList.add('drag');strip.setPointerCapture(e.pointerId)});
-strip.addEventListener('pointermove',function(e){if(dragX!==null)strip.scrollLeft=dragS-(e.clientX-dragX)*1.4});
-['pointerup','pointercancel'].forEach(function(n){strip.addEventListener(n,function(){dragX=null;strip.classList.remove('drag')})});
+
 $('#vp').addEventListener('click',function(){go(idx()-1)});$('#vn').addEventListener('click',function(){go(idx()+1)});
 function setHash(h){try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}}
 try{history.scrollRestoration='manual'}catch(e){}
@@ -701,9 +694,16 @@ addEventListener('hashchange',route);if(sets[location.hash.slice(1)])setTimeout(
 })();
 </script>
 <style id="mobile">
-#lens{position:fixed;left:0;top:0;z-index:80;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:2px solid var(--orange);background-color:#111;background-repeat:no-repeat;box-shadow:0 18px 60px rgba(0,0,0,.6);pointer-events:none;opacity:0;scale:.4;transition:opacity .25s,scale .35s cubic-bezier(.3,1.5,.5,1);will-change:transform}
-#lens.on{opacity:1;scale:1}
-@media (hover:hover){#viewer .pgw,#viewer .cs-cover{cursor:zoom-in}}
+@media (min-width:701px){
+  #viewer .strip{padding-inline:0;justify-items:center}
+  #viewer .strip .pgw{width:80%;cursor:zoom-in;transition:width .7s cubic-bezier(.16,1,.3,1),opacity .4s}
+  #viewer .strip .pgw.z{width:100%;cursor:zoom-out}
+  #viewer .strip:has(.z) .pgw:not(.z){opacity:.4}
+  #viewer.one .strip .pgw{width:calc(100% - 80px);cursor:default}
+  .pgs>.k::after{content:" \00b7  Click a page to enlarge it"}
+}
+
+
 
 /* portfolio pages: stacked top to bottom */
 #viewer .strip,#viewer.one .strip{display:grid;gap:clamp(10px,1.5vw,24px);height:auto;overflow:visible;cursor:default;justify-content:stretch;padding-bottom:clamp(40px,8vh,90px)}
@@ -730,10 +730,9 @@ addEventListener('hashchange',route);if(sets[location.hash.slice(1)])setTimeout(
   .say{font-size:25px;max-width:100%}
   .cols{grid-template-columns:1fr;gap:18px}
   .cs section{padding:56px 20px}
-  .cs .cs-cover.z,.pgw.z{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
-  .cs .cs-cover.z img,.strip .pgw.z img{width:auto;max-width:none;height:62svh}
-  .cs .cs-cover + section::before,.pgs>.k::after{content:"Tap the cover to enlarge";display:block;font-family:var(--wide);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin:-30px 0 40px}
-  .pgs>.k::after{content:"Tap a page to enlarge";margin:10px 0 0}
+  .pgw.z{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+  .strip .pgw.z img{width:auto;max-width:none;height:62svh}
+  .pgs>.k::after{content:"Tap a page to enlarge";display:block;font-family:var(--wide);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin:10px 0 0}
   .xp{height:62svh}
   .js .tower{width:84vw;margin-left:-42vw}
   .js .lv{left:12px;right:12px;top:auto;bottom:14px;max-width:none;display:grid;grid-template-columns:64px 1fr;column-gap:12px;row-gap:2px;align-items:center;background:rgba(5,5,5,.92);border:1px solid var(--line);padding:12px;transform:none!important}
